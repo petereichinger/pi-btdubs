@@ -1,0 +1,19 @@
+{
+  "name": "pi-btdubs",
+  "version": "0.1.0",
+  "description": "Ask side questions without interrupting the main Pi agent",
+  "private": true,
+  "type": "module",
+  "keywords": ["pi-package"],
+  "engines": {
+    "node": ">=24"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  },
+  "pi": {
+    "extensions": ["./index.ts"]
+  }
+}
