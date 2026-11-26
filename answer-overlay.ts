@@ -1,5 +1,5 @@
 import { getMarkdownTheme, type ExtensionContext } from "@earendil-works/pi-coding-agent";
-import { Markdown, matchesKey, truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
+import { isKeyRelease, Markdown, matchesKey, truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
 
 export type AnswerView = {
 	question: string;
@@ -17,10 +17,12 @@ export function openAnswerOverlay(ctx: ExtensionContext, state: AnswerView, acti
 }) {
 	let finish: (() => void) | undefined;
 	let refresh: (() => void) | undefined;
+	let unsubscribeInput: (() => void) | undefined;
 	let closed = false;
 	const close = () => {
 		if (closed) return;
 		closed = true;
+		unsubscribeInput?.();
 		finish?.();
 		actions.close();
 	};
@@ -28,6 +30,15 @@ export function openAnswerOverlay(ctx: ExtensionContext, state: AnswerView, acti
 	void ctx.ui.custom<void>((tui, theme, _keys, done) => {
 		finish = () => done(undefined);
 		if (closed) finish();
+		else {
+			// A later permission dialog can take focus while the overlay is still visible.
+			unsubscribeInput = ctx.ui.onTerminalInput((data) => {
+				if (closed || isKeyRelease(data) || !matchesKey(data, "escape")) return;
+				if (state.status === "running") actions.cancel();
+				close();
+				return { consume: true };
+			});
+		}
 		refresh = () => tui.requestRender();
 		const markdown = new Markdown("", 1, 0, getMarkdownTheme());
 		const border = (text: string) => theme.fg("borderAccent", text);
@@ -40,10 +51,7 @@ export function openAnswerOverlay(ctx: ExtensionContext, state: AnswerView, acti
 		let maxOffset = 0;
 		return {
 			handleInput(data: string) {
-				if (matchesKey(data, "escape")) {
-					if (state.status === "running") actions.cancel();
-					close();
-				} else if (matchesKey(data, "return") || matchesKey(data, "space")) {
+				if (matchesKey(data, "return") || matchesKey(data, "space")) {
 					close();
 				} else if (state.status !== "running" && (matchesKey(data, "r") || matchesKey(data, "shift+r"))) {
 					actions.rerun();
@@ -80,6 +88,7 @@ export function openAnswerOverlay(ctx: ExtensionContext, state: AnswerView, acti
 				];
 			},
 			invalidate() { markdown.invalidate(); },
+			dispose: close,
 		};
 	}, { overlay: true, overlayOptions: { anchor: "bottom-center", width: "100%" } }).catch((error: unknown) => {
 		close();

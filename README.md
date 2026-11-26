@@ -5,7 +5,7 @@ Ask a side question in Pi without interrupting the main agent. Requires Pi 1.6.1
 Install from a Git ref:
 
 ```sh
-pi install git:github.com/peter-eichinger-aeberle/pi-btdubs@v0.1.1
+pi install git:github.com/petereichinger/pi-btdubs@v0.1.2
 ```
 
 Or try the local package without installing it:
@@ -23,7 +23,7 @@ pi -e .
 
 While the answer streams, **Enter** or **Space** hides it and **Esc** cancels it. When it finishes, **R** asks the same question again, in the same side thread using the current main-session state. Use Up/Down to scroll. A tool result is available only after Pi finishes the tool call. Use a normal saved main session if you want to resume its side threads after restart.
 
-If a permission prompt is already open when the `/btw` overlay appears, the first **Esc** closes `/btw`. Press **Esc** again to dismiss the permission prompt.
+If the `/btw` overlay and a permission prompt are both open, the first **Esc** closes `/btw`, regardless of which opened first. Press **Esc** again to dismiss the permission prompt.
 
 ## Model
 

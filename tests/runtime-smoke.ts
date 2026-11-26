@@ -37,6 +37,7 @@ export default function (pi: ExtensionAPI) {
 				notify(text: string) { notifications.push(text); },
 				async confirm() { return true; },
 				async select(_title: string, choices: string[]) { return choices.find((entry) => entry.includes("First question")); },
+				onTerminalInput() { return () => {}; },
 				async custom(factory: Function) {
 					const terminal = { rows: 25 };
 					const theme = { fg: (_: string, text: string) => text, bg: (_: string, text: string) => text, getBgAnsi: () => "" };

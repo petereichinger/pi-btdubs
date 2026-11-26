@@ -20,6 +20,6 @@ Check Escape order in the TUI without Tool Guard or a live model:
 pi --no-extensions --no-session -e ./tests/escape-smoke.ts
 ```
 
-Run `/btw:escape-smoke`. The first Esc must close the overlay and leave the permission prompt open. The second Esc must dismiss the prompt and report `Escape order passed`.
+Run `/btw:escape-smoke` to open the permission prompt first. Repeat with `/btw:escape-smoke overlay-first` to open the overlay first. In both cases, the first Esc must close the overlay and leave the permission prompt open. The second Esc must dismiss the prompt and report `Escape order passed`.
 
 None of these tests call a live model or write to your Pi session store.
