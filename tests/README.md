@@ -12,4 +12,14 @@ Run the fake-provider runtime smoke test with Pi:
 pi --no-extensions --no-session --mode rpc -e ./tests/runtime-smoke.ts
 ```
 
-The runtime check reports `btdubs runtime smoke passed`. None of these tests call a live model or write to your Pi session store.
+The runtime check reports `btdubs runtime smoke passed`.
+
+Check Escape order in the TUI without Tool Guard or a live model:
+
+```sh
+pi --no-extensions --no-session -e ./tests/escape-smoke.ts
+```
+
+Run `/btw:escape-smoke`. The first Esc must close the overlay and leave the permission prompt open. The second Esc must dismiss the prompt and report `Escape order passed`.
+
+None of these tests call a live model or write to your Pi session store.

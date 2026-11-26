@@ -23,6 +23,8 @@ pi -e .
 
 While the answer streams, **Enter** or **Space** hides it and **Esc** cancels it. When it finishes, **R** asks the same question again, in the same side thread using the current main-session state. Use Up/Down to scroll. A tool result is available only after Pi finishes the tool call. Use a normal saved main session if you want to resume its side threads after restart.
 
+If a permission prompt is already open when the `/btw` overlay appears, the first **Esc** closes `/btw`. Press **Esc** again to dismiss the permission prompt.
+
 ## Model
 
 By default, the side request uses the main model. Set a global default in `btdubs/config.json` under Pi's agent directory:
