@@ -5,7 +5,7 @@ Ask a side question in Pi without interrupting the main agent. Requires Pi 1.6.1
 Install from a Git ref:
 
 ```sh
-pi install git:github.com/peter-eichinger-aeberle/pi-btdubs@v0.1.0
+pi install git:github.com/peter-eichinger-aeberle/pi-btdubs@v0.1.1
 ```
 
 Or try the local package without installing it:

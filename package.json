@@ -1,6 +1,6 @@
 {
   "name": "pi-btdubs",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Ask side questions without interrupting the main Pi agent",
   "private": true,
   "type": "module",

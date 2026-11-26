@@ -43,7 +43,7 @@ if (worker) {
 	};
 	syncBuiltinESMExports();
 }
-const { ThreadStore } = await import("./thread-store.ts");
+const { ThreadStore } = await import("../thread-store.ts");
 const { SessionManager } = await import("@earendil-works/pi-coding-agent");
 
 const exchange = (number, overrides = {}) => ({ question: `Question ${number}`, answer: `Answer ${number}`, sourceEntryId: `leaf-${number}`, timestamp: number, ...overrides });
