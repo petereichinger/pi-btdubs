@@ -14,7 +14,13 @@ pi --no-extensions --no-session --mode rpc -e ./tests/runtime-smoke.ts
 
 The runtime check reports `btdubs runtime smoke passed`.
 
-Check Escape order in the TUI without Tool Guard or a live model:
+Run the automated Escape-order integration test on Linux with `pi`, util-linux `script`, and `stty` on `PATH`:
+
+```sh
+node --test tests/escape.integration.test.ts
+```
+
+This launches Pi in a pseudoterminal and checks both opening orders. It does not require Tool Guard or a live model. To check manually on other platforms:
 
 ```sh
 pi --no-extensions --no-session -e ./tests/escape-smoke.ts
